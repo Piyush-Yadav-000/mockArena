@@ -1,0 +1,89 @@
+/* Custom Monaco Editor Styling */
+.monaco-editor {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.monaco-editor .margin {
+  background-color: transparent !important;
+}
+
+/* Custom scrollbar for Monaco */
+.monaco-scrollable-element > .scrollbar > .slider {
+  background: rgba(121, 121, 121, 0.4) !important;
+  border-radius: 6px !important;
+}
+
+.monaco-scrollable-element > .scrollbar > .slider:hover {
+  background: rgba(100, 100, 100, 0.7) !important;
+}
+
+/* Dark theme customizations */
+.vs-dark .monaco-editor {
+  background-color: #1e293b !important;
+}
+
+.vs-dark .monaco-editor .margin {
+  background-color: #1e293b !important;
+}
+
+.vs-dark .monaco-editor .current-line {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Light theme customizations */
+.vs .monaco-editor {
+  background-color: #ffffff !important;
+}
+
+.vs .monaco-editor .margin {
+  background-color: #f8fafc !important;
+}
+
+/* Selection highlighting */
+.monaco-editor .selected-text {
+  background-color: rgba(0, 122, 255, 0.3) !important;
+}
+
+/* Error squiggles */
+.monaco-editor .squiggly-error {
+  border-bottom: 2px solid #ef4444 !important;
+}
+
+.monaco-editor .squiggly-warning {
+  border-bottom: 2px solid #f59e0b !important;
+}
+
+/* Bracket matching */
+.monaco-editor .bracket-match {
+  background-color: rgba(0, 122, 255, 0.1) !important;
+  border: 1px solid rgba(0, 122, 255, 0.3) !important;
+}
+
+/* Completion suggestion styling */
+.monaco-editor .suggest-widget {
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Loading overlay */
+.monaco-editor-loading {
+  position: relative;
+}
+
+.monaco-editor-loading::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 1.5s infinite;
+  z-index: 1000;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
