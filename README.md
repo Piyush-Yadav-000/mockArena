@@ -1,73 +1,87 @@
-# React + TypeScript + Vite
+# MockArena — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Minimal README for the MockArena frontend (Vite + React + TypeScript + Tailwind).
 
-Currently, two official plugins are available:
+## Requirements
+- Node.js >= 16
+- npm
+- Git (optional)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Quick setup
+1. Open terminal in project root (same folder as package.json):
+   - Windows (PowerShell/CMD):
+     cd "C:\Users\py197\OneDrive\Desktop\mockarenaweb\mockarena-frontend"
 
-## React Compiler
+2. Install dependencies:
+   npm install
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+3. Start dev server:
+   npm run dev
+   - Vite default: http://localhost:5173
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Environment files
+Place .env files in project root (next to package.json). Vite requires variables to start with `VITE_`, e.g.:
+```
+VITE_API_URL=http://localhost:8080/api
+VITE_ENABLE_REACT_QUERY_DEVTOOLS=true
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
+## Important config (PostCSS + Tailwind)
+If you see the Tailwind/PostCSS error ("trying to use `tailwindcss` directly as a PostCSS plugin"), ensure `postcss.config.cjs` contains:
 ```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
   },
-])
+};
 ```
+Install required dev deps:
+```
+npm install tailwindcss autoprefixer --save-dev
+```
+
+## Common fixes
+- QueryClient not defined: import from react-query:
+  `import { QueryClient, QueryClientProvider } from 'react-query'`
+- Tailwind `border-border` error: replace with valid Tailwind class (e.g. `border border-gray-300`) or define custom utility inside `@layer utilities` in your CSS.
+- Vite trying to load .ts directly: use relative imports without `.ts` extension (e.g. `import submissionService from '../services/submissionService'`).
+- Scroll to top on route change: add `ScrollToTop` component using `useLocation()` and include it inside `<BrowserRouter>`.
+
+## Scripts
+- dev: `npm run dev` — start dev server
+- build: `npm run build` — production build
+- preview: `npm run preview` — preview production build
+
+## Project structure (key files)
+```
+src/
+├─ components/       # UI components (editor, layout, common)
+├─ pages/            # Route pages (HomePage, ProblemDetailPage, ...)
+├─ services/         # API services (axiosService, submissionService, templates)
+├─ contexts/         # React contexts (AuthContext)
+├─ hooks/            # Custom hooks
+├─ styles/           # Tailwind/global css
+├─ App.tsx
+└─ main.tsx
+```
+
+## Troubleshooting tips
+- If Vite fails to load config, delete any stale caches (remove `.vite-temp` if present) and restart.
+- If module alias `@/...` fails, ensure `tsconfig.json` has:
+```json
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": { "@/*": ["*"] }
+  }
+}
+```
+- For missing components (e.g., ErrorBoundary, MainLayout), create the file under `src/components/...` and export default the component.
+
+## Notes
+- Keep environment-specific secrets out of repo.
+- Use `VITE_` prefix for environment variables you want available in client code.
+- Restart dev server after changing PostCSS/Tailwind config.
+
+If you want, I can create or update any missing config/file (postcss.config.cjs, tailwind.config.js, ErrorBoundary, ScrollToTop, etc.).
